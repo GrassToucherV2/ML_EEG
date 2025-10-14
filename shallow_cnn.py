@@ -13,9 +13,11 @@ class ShallowConvNet(nn.Module):
         self.bn = nn.BatchNorm2d(40)
 
         self.pool = nn.AvgPool2d(kernel_size=(1, 35), stride=(1, 7))
+        # self.pool = nn.AvgPool2d(kernel_size=(1, 15), stride=(1, 5))
         # self.pool = nn.AvgPool2d(kernel_size=(1, 7), stride=(1, 3))
         # self.pool = nn.AdaptiveAvgPool2d((1, 1))
         self.log = lambda x: torch.log(torch.clamp(x, min=1e-6))
+        self.dropout = nn.Dropout(p=0.5)
 
         dummy_input = torch.zeros(1, 1, in_channels, input_time_length)
         with torch.no_grad():
